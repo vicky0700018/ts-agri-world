@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Stack is TanStack Start + TypeScript (fixed by the platform); the client asked for no extra libraries, so pages use plain Tailwind, hand-written components and inline SVG icons from `src/components/icons.tsx` — do not use shadcn/ui, lucide, sonner or other UI/icon packages in app code.
+- No backend or database: all site content, cart, orders, enquiries and the demo admin session live in `src/lib/store.tsx` (React context persisted to localStorage). Why: client requires a frontend-only demo.
+- Starter content is in `src/lib/data.ts`; pages render it during SSR and swap to saved browser data after mount (`ready` flag). Never read localStorage during render.
+- Public pages get header/footer from `SiteChrome` in `__root.tsx`; paths starting with `/admin` render bare.
+- Cart maths lives in `src/lib/cart.ts` and is covered by `src/test/cart.test.ts`.
+- Product pack images use `object-contain`; farm photos use `object-cover`. Use the `Img` component (built-in fallback) for content images.
